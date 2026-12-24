@@ -1,0 +1,14 @@
+artifact_name: "Requirements Specification"
+artifact_path: ".aidlc/requirements/requirements.md"
+revision: 1
+phase: "inception"
+status: "approved"
+decision: "APPROVED"
+timestamp: "2026-12-24T10:22:18+05:30"
+approved_by: "developer"
+requested_changes: []
+content_hash: "sha256:bb01a5e7e22af7d7e84c122cdb239441999662d890fa5c4c0ce70f71106017cb"
+changed_since_approval: false
+gate: "requirements_approval"
+scope: "Functional and non-functional requirements, user stories, and acceptance criteria"
+evidence: "Explicit APPROVED response in chat"

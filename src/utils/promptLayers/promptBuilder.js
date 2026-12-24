@@ -1,50 +1,43 @@
-// Prompt Builder - Assembles all layers
+// Prompt Builder - Assembles all 5 prompt layers
 import { compositionLayer } from './compositionLayer.js';
 import { negativePromptLayer } from './negativePromptLayer.js';
 import { productContextLayer } from './productContextLayer.js';
 import { systemStyleLayer } from './systemStyleLayer.js';
 import { visualDirectionLayer } from './visualDirectionLayer.js';
 
-// Assemble all layers
+export const MAX_PROMPT_LENGTH = 2000;
+
+const DEFAULT_INPUTS = {
+  productName: '',
+  productCategory: 'SaaS',
+  industry: 'Fintech',
+  tone: 'Clean & minimal',
+  visualStyle: 'Minimalist photography',
+  background: 'Light',
+  aspectRatio: '16:9',
+};
+
 export const buildPrompt = (inputs) => {
-  console.log("buildPrompt called with inputs:", inputs);
-  
-  // Ensure inputs is defined with defaults
-  const safeInputs = inputs || {
-    productName: '',
-    productCategory: 'SaaS',
-    industry: 'Fintech',
-    tone: 'Clean & minimal',
-    visualStyle: 'Minimalist photography',
-    background: 'Light',
-    aspectRatio: '16:9'
+  const safeInputs = {
+    ...DEFAULT_INPUTS,
+    ...(inputs || {}),
   };
-  
+
   const layers = [
     systemStyleLayer(),
     productContextLayer(safeInputs),
     visualDirectionLayer(safeInputs),
     compositionLayer(),
-    negativePromptLayer()
+    negativePromptLayer(),
   ];
-  
-  // Filter out any undefined/null/empty layers
-  const validLayers = layers.filter(layer => layer && typeof layer === 'string' && layer.trim().length > 0);
-  
-  console.log("Generated layers:", validLayers.map((layer, index) => ({
-    index,
-    length: layer?.length || 0,
-    preview: layer?.substring(0, 50) + '...'
-  })));
-  
-  const result = validLayers.join("\n\n");
-  console.log("Final prompt length:", result.length);
-  
-  if (result.length === 0) {
-    console.error("WARNING: Empty prompt generated!");
-    console.error("Raw layers:", layers);
-    return "Professional product photography with clean composition."; // Emergency fallback
+
+  const validLayers = layers.filter(
+    (layer) => typeof layer === 'string' && layer.trim().length > 0
+  );
+
+  if (validLayers.length === 0) {
+    return 'Professional product photography with clean composition.';
   }
-  
-  return result;
+
+  return validLayers.join('\n\n').trim();
 };

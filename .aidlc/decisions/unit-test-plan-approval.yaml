@@ -1,0 +1,14 @@
+artifact_name: "Unit-Test Strategy"
+artifact_path: ".aidlc/test-plans/unit-test-plan.md"
+revision: 1
+phase: "inception"
+status: "approved"
+decision: "APPROVED"
+timestamp: "2026-12-24T10:22:18+05:30"
+approved_by: "developer"
+requested_changes: []
+content_hash: "sha256:9cdb969011c92d5c286d1d0daa485cc63704c276c844249b952420f7f314a2f1"
+changed_since_approval: false
+gate: "unit_test_plan_approval"
+scope: "Frontend Vitest + RTL and backend node --test coverage strategy"
+evidence: "Explicit APPROVED response in chat"

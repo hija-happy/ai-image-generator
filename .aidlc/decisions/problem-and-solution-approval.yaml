@@ -1,0 +1,14 @@
+artifact_name: "Problem Statement and Initial Solution Proposal"
+artifact_path: ".aidlc/requirements/problem-and-solution.md"
+revision: 1
+phase: "ideation"
+status: "approved"
+decision: "APPROVED"
+timestamp: "2026-12-24T10:22:18+05:30"
+approved_by: "developer"
+requested_changes: []
+content_hash: "sha256:e531f914dfadf21f34f0b3c1b34eb9628bcd361c562435336d49ce843505a4bd"
+changed_since_approval: false
+gate: "ideation_approval"
+scope: "Problem restatement, risks, alternatives, and recommended modernization direction"
+evidence: "Explicit APPROVED response in chat"

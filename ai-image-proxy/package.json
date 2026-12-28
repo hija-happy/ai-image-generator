@@ -1,11 +1,11 @@
 {
   "name": "ai-image-proxy",
   "version": "1.0.0",
-   "type": "module",
-  "description": "",
+  "type": "module",
+  "description": "Stability AI proxy server for PixelPrompt AI Image Generator",
   "main": "server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "node --test",
     "start": "node server.js"
   },
   "keywords": [],
